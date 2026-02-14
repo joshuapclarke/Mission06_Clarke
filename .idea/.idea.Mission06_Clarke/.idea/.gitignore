@@ -13,3 +13,19 @@
 /dataSources.local.xml
 # Editor-based HTTP Client requests
 /httpRequests/
+
+# .NET Core compiled folders
+[Bb]in/
+[Oo]bj/
+
+# SQLite Database files (Keeps your data and temp files out of GitHub)
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.db
+*.db-wal
+*.db-shm
+
+# OS generated files
+.DS_Store
+Thumbs.db
