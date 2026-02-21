@@ -1,22 +1,33 @@
 @model Mission06_Clarke.Models.Movie
 
 @{
-    ViewData["Title"] = "Add Movie";
+    // Determine if we are in Edit mode
+    bool isEdit = Model != null && Model.MovieId != 0;
+    ViewData["Title"] = isEdit ? "Edit Movie" : "Add Movie";
 }
 
-<h2>Add a Movie to the Collection</h2>
+@* Requirement: Change header text based on Add vs Edit *@
+<h2>@(isEdit ? "Edit this movie" : "Add a Movie to the Collection")</h2>
 
-<form asp-action="AddMovie" method="post">
-    <div class="form-group">
-        <label asp-for="Category">Category</label>
-        <input asp-for="Category" class="form-control" />
-        <span asp-validation-for="Category" class="text-danger"></span>
-    </div>
-
+<form asp-action="@(isEdit ? "Edit" : "AddMovie")" method="post">
+    
+@* Hidden field is required so the POST action knows which ID to update *@
+@if (isEdit)
+{
+    <input type="hidden" asp-for="MovieId" />
+}
     <div class="form-group">
         <label asp-for="Title">Title</label>
         <input asp-for="Title" class="form-control" />
         <span asp-validation-for="Title" class="text-danger"></span>
+    </div>
+    
+    <div class="form-group">
+        <label asp-for="CategoryId">Category</label>
+        <select asp-for="CategoryId" class="form-control" asp-items="@(new SelectList(ViewBag.Categories, "CategoryId", "CategoryName"))">
+            <option value="">Select a Category</option>
+        </select>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
     </div>
 
     <div class="form-group">
@@ -63,5 +74,8 @@
     </div>
 
     <br />
-    <button type="submit" class="btn btn-primary">Add Movie</button>
+    @* Requirement: Change button text based on Add vs Edit *@
+    <button type="submit" class="btn btn-primary">
+        @(isEdit ? "Submit Changes" : "Add Movie")
+    </button>
 </form>

@@ -9,4 +9,5 @@ public class HiltonMoviesContext : DbContext
     }
     
     public DbSet<Movie> HiltonMovies { get; set; }
+    public DbSet<Category> Categories { get; set; }
 }
